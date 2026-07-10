@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulir Pendaftaran Mahasiswa Baru</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #fbe7ef;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 650px;
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+        }
+
+        .logo {
+            display: block;
+            margin: auto;
+            width: 100px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #e83e8c;
+            margin-top: 15px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #777;
+            margin-bottom: 25px;
+        }
+
+        fieldset {
+            border: 1px solid #ffc7dc;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+
+        legend {
+            color: #e83e8c;
+            font-weight: bold;
+            padding: 0 10px;
+        }
+
+        label {
+            display: block;
+            margin-top: 10px;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ffb6d5;
+            border-radius: 8px;
+            outline: none;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #ff69b4;
+        }
+
+        .radio-group,
+        .checkbox-group {
+            margin-top: 8px;
+        }
+
+        .radio-group label,
+        .checkbox-group label {
+            display: inline;
+            margin-right: 15px;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            background: #ff69b4;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #ec4c9a;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .footer a {
+            color: #e83e8c;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        .hasil {
+            display: none;
+            margin-top: 20px;
+            padding: 15px;
+            border: 1px solid #ffc7dc;
+            border-radius: 12px;
+            background: #fff5fa;
+        }
+
+        .hasil h3 {
+            color: #e83e8c;
+            margin-bottom: 10px;
+        }
+
+        .hasil p {
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <img src="logo STITEK.jpg" alt="Logo STITEK" class="logo">
+
+        <h1>Formulir Pendaftaran Mahasiswa Baru</h1>
+        <p class="subtitle">Isi data di bawah dengan lengkap dan benar</p>
+
+        <form id="formPendaftaran">
+
+            <fieldset>
+                <legend>Data Pribadi</legend>
+
+                <label for="nama">Nama Lengkap</label>
+                <input type="text" id="nama" name="nama"
+                    placeholder="Masukkan nama lengkap" required>
+
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email"
+                    placeholder="contoh@email.com" required>
+
+                <label>Jenis Kelamin</label>
+
+                <div class="radio-group">
+                    <input type="radio" id="pria"
+                        name="jenis_kelamin"
+                        value="Pria" required>
+                    <label for="pria">Pria</label>
+
+                    <input type="radio" id="wanita"
+                        name="jenis_kelamin"
+                        value="Wanita">
+                    <label for="wanita">Wanita</label>
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>Hobi</legend>
+
+                <div class="checkbox-group">
+                    <input type="checkbox" id="membaca"
+                        name="hobi" value="Membaca">
+                    <label for="membaca">Membaca</label>
+
+                    <input type="checkbox" id="olahraga"
+                        name="hobi" value="Olahraga">
+                    <label for="olahraga">Olahraga</label>
+
+                    <input type="checkbox" id="musik"
+                        name="hobi" value="Musik">
+                    <label for="musik">Musik</label>
+
+                    <input type="checkbox" id="gaming"
+                        name="hobi" value="Gaming">
+                    <label for="gaming">Gaming</label>
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>Pilihan Jurusan</legend>
+
+                <label for="jurusan">Pilih Jurusan</label>
+
+                <select id="jurusan" name="jurusan" required>
+                    <option value="">-- Pilih Jurusan --</option>
+                    <option value="Teknik Informatika">Teknik Informatika</option>
+                    <option value="Sistem Informasi">Sistem Informasi</option>
+                    <option value="Bisnis Digital">Bisnis Digital</option>
+                    <option value="Teknik Elektro">Teknik Elektro</option>
+                    <option value="Teknik Industri">Teknik Industri</option>
+                    <option value="Teknik Lingkungan">Teknik Lingkungan</option>
+                </select>
+            </fieldset>
+
+            <fieldset>
+                <legend>Alamat</legend>
+
+                <label for="alamat">Alamat Lengkap</label>
+
+                <textarea id="alamat" name="alamat" rows="5"
+                    placeholder="Masukkan alamat lengkap"></textarea>
+            </fieldset>
+
+            <button type="submit" class="btn">
+                Kirim Pendaftaran
+            </button>
+
+        </form>
+
+        <div id="hasilData" class="hasil">
+            <h3>Data Pendaftaran Berhasil Dikirim</h3>
+
+            <p><strong>Nama:</strong> <span id="hasilNama"></span></p>
+            <p><strong>Email:</strong> <span id="hasilEmail"></span></p>
+            <p><strong>Jenis Kelamin:</strong> <span id="hasilJK"></span></p>
+            <p><strong>Hobi:</strong> <span id="hasilHobi"></span></p>
+            <p><strong>Jurusan:</strong> <span id="hasilJurusan"></span></p>
+            <p><strong>Alamat:</strong> <span id="hasilAlamat"></span></p>
+        </div>
+
+        <div class="footer">
+            <p>
+                Kunjungi:
+                <a href="https://stitek.ac.id/" target="_blank">
+                    Website Resmi STITEK
+                </a>
+            </p>
+        </div>
+
+    </div>
+
+    <script>
+        document.getElementById("formPendaftaran")
+            .addEventListener("submit", function (e) {
+
+                e.preventDefault();
+
+                let hobiDipilih =
+                    document.querySelectorAll(
+                        'input[name="hobi"]:checked'
+                    );
+
+                if (hobiDipilih.length < 2) {
+                    alert("Pilih minimal 2 hobi!");
+                    return;
+                }
+
+                let nama =
+                    document.getElementById("nama").value;
+
+                let email =
+                    document.getElementById("email").value;
+
+                let jurusan =
+                    document.getElementById("jurusan").value;
+
+                let alamat =
+                    document.getElementById("alamat").value;
+
+                let jk =
+                    document.querySelector(
+                        'input[name="jenis_kelamin"]:checked'
+                    ).value;
+
+                let daftarHobi = [];
+
+                hobiDipilih.forEach(function (item) {
+                    daftarHobi.push(item.value);
+                });
+
+                document.getElementById("hasilNama")
+                    .textContent = nama;
+
+                document.getElementById("hasilEmail")
+                    .textContent = email;
+
+                document.getElementById("hasilJK")
+                    .textContent = jk;
+
+                document.getElementById("hasilHobi")
+                    .textContent = daftarHobi.join(", ");
+
+                document.getElementById("hasilJurusan")
+                    .textContent = jurusan;
+
+                document.getElementById("hasilAlamat")
+                    .textContent = alamat;
+
+                document.getElementById("hasilData")
+                    .style.display = "block";
+            });
+    </script>
+
+</body>
+
+</html>
